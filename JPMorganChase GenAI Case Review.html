@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JPMorganChase: Leadership in the Age of GenAI — Case Review</title>
+<style>
+  :root{
+    --navy:#0f2238; --navy2:#1b3556; --ink:#1d2733; --muted:#5b6878; --line:#d9dee5;
+    --bg:#f6f4ef; --card:#ffffff; --amber:#c9822b; --amber-soft:#f6e7d2; --teal:#1f7a7a; --teal-soft:#dcefee;
+    --red:#a8473b; --red-soft:#f5e1de;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#0b1624;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:var(--ink)}
+  #stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .slide{position:absolute;width:1280px;height:720px;background:var(--bg);padding:54px 64px 48px;display:none;flex-direction:column;transform-origin:center center;box-shadow:0 20px 60px rgba(0,0,0,.45);overflow:hidden}
+  .slide.active{display:flex}
+  .slide::after{content:attr(data-n);position:absolute;right:28px;bottom:18px;font-size:13px;color:var(--muted)}
+  .kicker{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);font-weight:700;margin-bottom:8px}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:40px;line-height:1.12;color:var(--navy);font-weight:700}
+  h2{font-family:Georgia,"Times New Roman",serif;font-size:32px;line-height:1.15;color:var(--navy);margin-bottom:22px}
+  h3{font-size:17px;color:var(--navy);margin-bottom:8px}
+  p,li{font-size:16.5px;line-height:1.48}
+  ul{padding-left:20px}
+  li{margin-bottom:6px}
+  li::marker{color:var(--amber)}
+  b,strong{color:var(--navy2)}
+  .grid{display:grid;gap:18px}
+  .g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+  .card.amber{background:var(--amber-soft);border-color:#ecd3ae}
+  .card.teal{background:var(--teal-soft);border-color:#bfe0de}
+  .card.red{background:var(--red-soft);border-color:#ecc9c3}
+  .card.navy{background:var(--navy);color:#fff;border:none}
+  .card.navy h3,.card.navy b{color:#f3c98f}
+  .small li,.small p{font-size:14.5px;line-height:1.42}
+  .xs li,.xs p,.xs td,.xs th{font-size:13px}
+  .stat{font-family:Georgia,serif;font-size:34px;font-weight:700;color:var(--navy);line-height:1}
+  .stat-l{font-size:13px;color:var(--muted);margin-top:5px;line-height:1.3}
+  .fill{flex:1;min-height:0}
+  table{border-collapse:collapse;width:100%}
+  th,td{padding:5px 8px;text-align:right;font-size:14px;border-bottom:1px solid var(--line)}
+  th{color:var(--navy);font-weight:700;background:#eef1f5}
+  td:first-child,th:first-child{text-align:left}
+  .note{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.4}
+  .tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:20px;background:var(--navy);color:#fff;margin-right:6px}
+  /* title slide */
+  .title{background:linear-gradient(135deg,#0f2238 0%,#1b3556 60%,#25476f 100%);color:#fff;justify-content:center}
+  .title h1{color:#fff;font-size:56px;max-width:900px}
+  .title .kicker{color:#f3c98f}
+  .title p{color:#c9d5e4;font-size:20px;max-width:820px;margin-top:22px}
+  .title::after{color:#8ea3bd}
+  .divider{background:var(--navy);color:#fff;justify-content:center}
+  .divider h1{color:#fff;font-size:50px}
+  .divider p{color:#c9d5e4;font-size:19px;margin-top:16px;max-width:820px}
+  .divider .kicker{color:#f3c98f}
+  /* timeline */
+  .tl{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:6px}
+  .tl .ev{background:#fff;border:1px solid var(--line);border-top:4px solid var(--amber);border-radius:8px;padding:10px 12px}
+  .tl .ev .d{font-size:12.5px;font-weight:800;color:var(--amber);letter-spacing:.05em;text-transform:uppercase}
+  .tl .ev p{font-size:13.5px;line-height:1.38;margin-top:4px}
+  /* bars */
+  .bars{display:flex;align-items:flex-end;gap:10px;height:250px;border-bottom:2px solid var(--navy);padding:0 6px}
+  .bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+  .bar .b{width:100%;background:linear-gradient(180deg,#2c6aa8,#1b3556);border-radius:4px 4px 0 0}
+  .bar .v{font-size:12px;font-weight:700;color:var(--navy);margin-bottom:4px}
+  .bar .x{font-size:11.5px;color:var(--muted);margin-top:4px;position:absolute;transform:translateY(18px)}
+  .xl{display:flex;gap:10px;padding:0 6px;margin-top:6px}
+  .xl span{flex:1;text-align:center;font-size:12px;color:var(--muted)}
+  /* stacked */
+  .stack{display:flex;flex-direction:column-reverse;width:70px;border-radius:3px;overflow:hidden}
+  .stack div{color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .flow{display:flex;align-items:stretch;gap:10px}
+  .flow .step{flex:1;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;position:relative}
+  .flow .step:not(:last-child)::after{content:"→";position:absolute;right:-15px;top:50%;transform:translateY(-50%);color:var(--amber);font-weight:900;font-size:18px}
+  .flow .step h3{font-size:15px}
+  .flow .step p{font-size:13.5px;line-height:1.38}
+  .quoteish{border-left:4px solid var(--amber);padding:6px 0 6px 14px;font-size:15.5px;color:var(--ink);line-height:1.45;margin-bottom:10px}
+  .quoteish b{display:block;font-size:13px;color:var(--amber);margin-bottom:2px}
+  /* nav */
+  #nav{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:8px;align-items:center;z-index:10;background:rgba(15,34,56,.85);padding:6px 10px;border-radius:30px;color:#fff;font-size:13px}
+  #nav button{background:none;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:20px;padding:4px 12px;cursor:pointer;font-size:13px}
+  #nav button:hover{background:rgba(255,255,255,.12)}
+  #progress{position:fixed;top:0;left:0;height:4px;background:var(--amber);z-index:10;transition:width .25s}
+  #toc{position:fixed;top:0;left:0;bottom:0;width:340px;background:#0f2238;color:#fff;z-index:20;transform:translateX(-100%);transition:transform .25s;overflow:auto;padding:20px}
+  #toc.open{transform:none}
+  #toc h3{color:#f3c98f;margin-bottom:12px}
+  #toc a{display:block;color:#d4deea;text-decoration:none;font-size:14px;padding:6px 8px;border-radius:6px}
+  #toc a:hover,#toc a.cur{background:rgba(255,255,255,.1);color:#fff}
+  @media print{
+    @page{size:1280px 720px;margin:0}
+    html,body{background:#fff}
+    #stage{position:static;display:block}
+    .slide{display:flex!important;position:relative;transform:none!important;box-shadow:none;page-break-after:always;break-after:page}
+    #nav,#progress,#toc{display:none}
+  }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="toc"><h3>Slides</h3><div id="tocList"></div></div>
+<div id="stage">
+
+<!-- 1 -->
+<section class="slide title" data-title="Title">
+  <div class="kicker">Case Review Deck</div>
+  <h1>JPMorganChase: Leadership in the Age of GenAI</h1>
+  <p>How the world's largest bank adopted generative AI at scale, built its own platform and governance, put a GenAI "Coach" in the hands of private bankers, and now has to decide whether, when and how to put that capability in front of clients.</p>
+  <p style="font-size:15px;margin-top:34px;color:#8ea3bd">Setting: March 2025 &nbsp;·&nbsp; Use ← → keys or the buttons below &nbsp;·&nbsp; Press T for contents</p>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-title="The decision on the table">
+  <div class="kicker">The Dilemma · March 2025</div>
+  <h2>The decision on the table</h2>
+  <div class="grid g2 fill">
+    <div>
+      <p style="margin-bottom:12px">Three senior executives on JPMC's 15-member operating committee are weighing what GenAI should do next for the <b>~4,000 advisors</b> of the <b>Global Private Bank (PB)</b>, which serves high-net-worth clients (estate planning, investment management, tax advice, sophisticated personal banking).</p>
+      <div class="grid g3" style="gap:10px">
+        <div class="card"><h3>Lori Beer</h3><p class="xs">Global Chief Information Officer (CIO)</p></div>
+        <div class="card"><h3>Teresa Heitsenrether</h3><p class="xs">Global Chief Data &amp; Analytics Officer (CDAO)</p></div>
+        <div class="card"><h3>Mary Erdoes</h3><p class="xs">CEO, Asset &amp; Wealth Management (AWM), which includes the PB</p></div>
+      </div>
+      <p class="note" style="font-size:14px">Together with Chief Risk Officer <b>Ashley Bacon</b>, all three had been deeply involved in GenAI adoption, use and governance since ChatGPT's release in November 2022.</p>
+    </div>
+    <div class="card navy">
+      <h3>Erdoes's questions to Beer &amp; Heitsenrether</h3>
+      <ul style="margin-top:8px">
+        <li>Should JPMC release a version of <b>Coach</b> (the advisor GenAI tool) directly to <b>clients</b>?</li>
+        <li>If so, <b>when</b>, and what should it <b>look like</b>?</li>
+        <li>How would the bank <b>know it is ready</b>?</li>
+        <li>Or take an <b>intermediate step</b>: a <b>voice-capable</b> GenAI that listens in on advisor–client meetings and answers questions in real time?</li>
+      </ul>
+      <p style="margin-top:14px;font-size:14.5px;color:#c9d5e4">Backdrop: AWM is already working to <b>hyper-personalize</b> Coach to client data (risk appetite, investment approach) so every advisor can perform like the best advisors; some clients already prefer <b>self-service</b>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-title="Who's who">
+  <div class="kicker">Cast of Characters</div>
+  <h2>Who's who</h2>
+  <div class="grid g3 small" style="gap:12px">
+    <div class="card"><h3>Jamie Dimon</h3><p>Chairman &amp; CEO. Compares AI's impact to the printing press, steam engine, electricity, computing and the Internet; insists JPMC will deploy it and be the best at it.</p></div>
+    <div class="card"><h3>Mary Erdoes</h3><p>CEO, AWM. Early convert and champion; pushed for AWM to be first and for <i>everyone</i> to get access. Raises the client-facing question.</p></div>
+    <div class="card"><h3>Lori Beer</h3><p>Global CIO. Oversees $17B tech spend and GenAI in tech functions (coding, ops, cyber).</p></div>
+    <div class="card"><h3>Teresa Heitsenrether</h3><p>CDAO. Enabled LLM access firm-wide; owns LLM Suite; cautious that tech isn't yet ready to be client-facing.</p></div>
+    <div class="card"><h3>Ashley Bacon</h3><p>Chief Risk Officer. Found GenAI amazing but blocked ChatGPT first over data leakage; worries about over-trust in tools.</p></div>
+    <div class="card"><h3>Derek Waldron</h3><p>Chief Analytics Officer. Saw GenAI as letting business users solve problems without long IT projects; drove the multi-model "aggregation" strategy.</p></div>
+    <div class="card"><h3>Mike Urciuoli</h3><p>AWM Chief Data Analytics Officer &amp; CIO; leads ~4,000 AWM technologists. Built 12-level guardrails, ran AI Days, decentralized data scientists.</p></div>
+    <div class="card"><h3>Karen Donnelly</h3><p>PB Head of Digital; ex-advisor focused on removing advisor pain points. Believes clients won't replace advisors with the tool.</p></div>
+    <div class="card"><h3>Others</h3><p><b>Mohamed Khalifa</b> (PB Head of AI &amp; Innovation) · <b>Manoj Sindhwani</b> (CIO, data &amp; analytics office) · <b>Sri Shivananda</b> (Global CTO) · <b>Bob Blanch</b> (PB head of investments &amp; advice) · <b>Clayton Erwin</b> (PB global head of investment sales) · <b>Vrinda Menon</b> (CTO; built Casey)</p></div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-title="Operating Committee (Exhibit 1)">
+  <div class="kicker">Leadership · March 2025</div>
+  <h2>JPMC Operating Committee</h2>
+  <div class="grid g2 fill" style="grid-template-columns:1.5fr 1fr">
+    <table class="xs">
+      <tr><th>Name</th><th style="text-align:left">Title</th><th>Joined</th></tr>
+      <tr><td>Jamie Dimon</td><td style="text-align:left">Chairman and CEO</td><td>2004</td></tr>
+      <tr><td>Ashley Bacon</td><td style="text-align:left">Chief Risk Officer</td><td>1993</td></tr>
+      <tr><td>Jeremy Barnum</td><td style="text-align:left">Chief Financial Officer</td><td>1994</td></tr>
+      <tr><td><b>Lori Beer</b></td><td style="text-align:left">Global Chief Information Officer</td><td>2014</td></tr>
+      <tr><td>Tim Berry</td><td style="text-align:left">Global Head of Corporate Responsibility; Chairman, Mid-Atlantic Region</td><td>2017</td></tr>
+      <tr><td><b>Mary Callahan Erdoes</b></td><td style="text-align:left">CEO, Asset &amp; Wealth Management</td><td>1996</td></tr>
+      <tr><td>Stacy Friedman</td><td style="text-align:left">General Counsel</td><td>2012</td></tr>
+      <tr><td><b>Teresa Heitsenrether</b></td><td style="text-align:left">Chief Data and Analytics Officer</td><td>1987</td></tr>
+      <tr><td>Marianne Lake</td><td style="text-align:left">CEO, Consumer &amp; Community Banking</td><td>2000</td></tr>
+      <tr><td>Robin Leopold</td><td style="text-align:left">Head of Human Resources</td><td>2010</td></tr>
+      <tr><td>Douglas B. Petno</td><td style="text-align:left">Co-CEO, Commercial &amp; Investment Bank</td><td>1990</td></tr>
+      <tr><td>Jennifer Piepszak</td><td style="text-align:left">Chief Operating Officer</td><td>1994</td></tr>
+      <tr><td>Daniel Pinto</td><td style="text-align:left">President and Chief Operating Officer</td><td>1983</td></tr>
+      <tr><td>Troy Rohrbaugh</td><td style="text-align:left">Co-CEO, Commercial &amp; Investment Bank</td><td>2005</td></tr>
+      <tr><td>Sanoke Viswanathan</td><td style="text-align:left">CEO, International Consumer &amp; Wealth</td><td>2010</td></tr>
+    </table>
+    <div class="card amber">
+      <h3>Why it matters</h3>
+      <p class="small">GenAI is owned at the very top: the CIO, CDAO, AWM CEO and CRO all sit on this 15-person committee. The decision about client-facing GenAI is therefore a <b>leadership</b> decision, not just a technology one.</p>
+      <p class="small" style="margin-top:10px">Note the long tenures: Heitsenrether joined in 1987, Bacon in 1993, Erdoes in 1996. Beer is the relative newcomer (2014).</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-title="JPMC at a glance">
+  <div class="kicker">Company Background</div>
+  <h2>JPMC at a glance</h2>
+  <div class="grid g4" style="gap:12px;margin-bottom:16px">
+    <div class="card"><div class="stat">$3.9T</div><div class="stat-l">Total assets</div></div>
+    <div class="card"><div class="stat">$3.4T</div><div class="stat-l">Assets under management (Investor Day 2024)</div></div>
+    <div class="card"><div class="stat">$5.0T</div><div class="stat-l">Client assets (Investor Day 2024)</div></div>
+    <div class="card"><div class="stat">$10T</div><div class="stat-l">Payments / transactions processed every day</div></div>
+    <div class="card"><div class="stat">82mm</div><div class="stat-l">U.S. consumers</div></div>
+    <div class="card"><div class="stat">$5.9T</div><div class="stat-l">Consumer payments</div></div>
+    <div class="card"><div class="stat">&gt;90%</div><div class="stat-l">of Fortune 500 companies do business with JPMC</div></div>
+    <div class="card"><div class="stat">310k</div><div class="stat-l">Employees across 60+ countries; 100+ markets</div></div>
+  </div>
+  <div class="grid g2">
+    <div class="card teal small"><h3>Leadership position</h3><ul>
+      <li>World's leading bank on many measures, and by far the largest by market capitalization.</li>
+      <li>Oct 2024: ranked <b>#1 of 50</b> leading banks for AI capabilities by an AI research firm (talent, innovation, transparency).</li>
+      <li>Its AI workforce was larger than the <b>next seven banks combined</b>.</li></ul></div>
+    <div class="card amber small"><h3>Traditional AI already paying off</h3><ul>
+      <li>Fraud prevention, service personalization, trading, operational efficiency and credit decisions had generated <b>up to $1.5B in value</b>.</li>
+      <li>A highly regulated, highly competitive industry: operational reliability is non-negotiable given $10T a day in transactions.</li></ul></div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-title="Business segments">
+  <div class="kicker">Company Background</div>
+  <h2>Three business segments (plus Corporate)</h2>
+  <div class="grid g3 small" style="margin-bottom:16px">
+    <div class="card navy"><h3>Asset &amp; Wealth Management (AWM)</h3><ul>
+      <li><b>Asset Management:</b> investment products &amp; advice for institutional and retail clients.</li>
+      <li><b>Global Private Bank:</b> clients typically worth <b>$10M+</b>; brokerage, custody, deposits, estate planning, lending, investment management, retirement.</li>
+      <li>Start of 2025: client assets <b>$5.9T</b>; AUM <b>$4T</b>.</li></ul></div>
+    <div class="card"><h3>Commercial &amp; Investment Bank (CIB)</h3><ul>
+      <li>Institutional clients in all major capital markets: banking &amp; payments.</li>
+      <li>Debt &amp; equity raising, loan origination &amp; syndication, capital strategy advice.</li>
+      <li>Markets &amp; securities services: trading/market-making, prime brokerage, risk management, clearing, global custody, liquidity, data &amp; fund services.</li></ul></div>
+    <div class="card"><h3>Consumer &amp; Community Banking (CCB)</h3><ul>
+      <li>Consumer &amp; retail banking under the <b>Chase</b> brand: branches, ATMs, online.</li>
+      <li>Credit cards, auto loans, home loans.</li></ul>
+      <h3 style="margin-top:12px">Corporate</h3><p>All other functions.</p></div>
+  </div>
+  <div class="card xs" style="padding:10px 14px">
+    <p><b>Business lines shown around the firm:</b> Consumer Banking, Business Banking, Card Services, Home Lending, Auto, Wealth Management, International Consumer Initiatives · Commercial Banking, Global Corporate Banking, ECM, DCM, M&amp;A, Lending, Payments, Equities, FICC, Global Research, Securities Services · Asset Management, Global Private Bank. <span style="color:var(--muted)">(ECM/DCM = equity/debt capital markets; FICC = fixed income, currency &amp; commodities.)</span></p>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-title="Financials">
+  <div class="kicker">Company Background · Financials</div>
+  <h2>Financial snapshot</h2>
+  <div class="grid fill" style="grid-template-columns:1.55fr 1fr;gap:22px">
+    <div>
+      <table class="xs">
+        <tr><th>$B</th><th colspan="3" style="text-align:center">CCB</th><th colspan="3" style="text-align:center">CIB</th><th colspan="3" style="text-align:center">AWM</th></tr>
+        <tr><th></th><th>2024</th><th>2023</th><th>2022</th><th>2024</th><th>2023</th><th>2022</th><th>2024</th><th>2023</th><th>2022</th></tr>
+        <tr><td>Net revenue</td><td>71.5</td><td>70.1</td><td>54.8</td><td>70.1</td><td>64.4</td><td>59.6</td><td>21.6</td><td>19.8</td><td>17.7</td></tr>
+        <tr><td>Non-interest expense</td><td>38.0</td><td>34.8</td><td>31.2</td><td>35.4</td><td>34.0</td><td>32.1</td><td>14.4</td><td>12.7</td><td>11.8</td></tr>
+        <tr><td>Pre-provision profit</td><td>33.5</td><td>35.3</td><td>23.6</td><td>34.8</td><td>30.4</td><td>27.6</td><td>7.2</td><td>7.0</td><td>5.9</td></tr>
+        <tr><td>Credit loss provision</td><td>10.0</td><td>6.9</td><td>8.8</td><td>0.8</td><td>2.1</td><td>2.4</td><td>-0.1</td><td>0.2</td><td>0.1</td></tr>
+        <tr><td>Net income</td><td>17.6</td><td>21.2</td><td>14.9</td><td>24.8</td><td>20.3</td><td>19.1</td><td>5.4</td><td>5.2</td><td>4.4</td></tr>
+        <tr><td>Return on equity</td><td>32%</td><td>38%</td><td>29%</td><td>18%</td><td>17%</td><td>14%</td><td><b>34%</b></td><td>31%</td><td>25%</td></tr>
+      </table>
+      <table class="xs" style="margin-top:12px">
+        <tr><th>$B</th><th colspan="3" style="text-align:center">Corporate</th><th colspan="3" style="text-align:center">Total JPMC</th></tr>
+        <tr><th></th><th>2024</th><th>2023</th><th>2022</th><th>2024</th><th>2023</th><th>2022</th></tr>
+        <tr><td>Net revenue</td><td>17.4</td><td>8.0</td><td>0.1</td><td><b>180.6</b></td><td>162.4</td><td>132.3</td></tr>
+        <tr><td>Non-interest expense</td><td>4.0</td><td>5.6</td><td>1.0</td><td>91.8</td><td>87.2</td><td>76.1</td></tr>
+        <tr><td>Pre-provision profit</td><td>13.4</td><td>2.4</td><td>-1.0</td><td>88.8</td><td>75.2</td><td>56.1</td></tr>
+        <tr><td>Credit loss provision</td><td>0.0</td><td>0.2</td><td>0.0</td><td>10.7</td><td>9.3</td><td>9.7</td></tr>
+        <tr><td>Net income</td><td>10.6</td><td>2.8</td><td>-0.7</td><td><b>58.5</b></td><td>49.6</td><td>37.3</td></tr>
+        <tr><td>Return on equity</td><td>NM</td><td>NM</td><td>NM</td><td>18%</td><td>17%</td><td>14%</td></tr>
+      </table>
+      <p class="note">2022 CCB/CIB restated: from Q1 2023, Merchant Services revenue-sharing allocations moved from CCB to Payments in CIB. 2024 Corporate revenue includes a $7.9B net gain on Visa shares (Q2 2024); 2024 Corporate expense includes a $1.0B contribution of Visa shares to the JPMorganChase Foundation. NM = not meaningful.</p>
+    </div>
+    <div>
+      <h3>Revenue by segment ($B)</h3>
+      <div style="display:flex;gap:22px;align-items:flex-end;height:220px;border-bottom:2px solid var(--navy);padding:0 10px">
+        <div style="text-align:center"><div style="font-size:12px;font-weight:700">$118</div><div class="stack" style="height:153px"><div style="height:46.6%;background:#2c6aa8">55</div><div style="height:41.5%;background:#4a3324">49</div><div style="height:11.9%;background:#1f7a7a">14</div></div></div>
+        <div style="text-align:center"><div style="font-size:12px;font-weight:700">$125</div><div class="stack" style="height:163px"><div style="height:40%;background:#2c6aa8">50</div><div style="height:49.6%;background:#4a3324">62</div><div style="height:13.6%;background:#1f7a7a">17</div></div></div>
+        <div style="text-align:center"><div style="font-size:12px;font-weight:700">$162</div><div class="stack" style="height:210px"><div style="height:43.2%;background:#2c6aa8">70</div><div style="height:39.5%;background:#4a3324">64</div><div style="height:12.3%;background:#1f7a7a">20</div></div></div>
+      </div>
+      <div style="display:flex;gap:22px;padding:4px 10px 0"><span style="width:70px;text-align:center;font-size:12px">2019</span><span style="width:70px;text-align:center;font-size:12px">2021</span><span style="width:70px;text-align:center;font-size:12px">2023</span></div>
+      <p class="note"><span style="color:#1f7a7a">■</span> AWM &nbsp;<span style="color:#4a3324">■</span> CIB &nbsp;<span style="color:#2c6aa8">■</span> CCB &nbsp;(Corporate is a small remainder)</p>
+      <p class="note"><b>Revenue by type ($B):</b> 2019 — NII 55, NIR 43, Markets 21 · 2021 — NII 44, NIR 53, Markets 28 · 2023 — NII 90, NIR 44, Markets 28 (NII = net interest income; NIR = non-interest revenue).</p>
+      <div class="card amber xs" style="margin-top:8px"><p><b>Takeaway:</b> AWM is the smallest segment by revenue but has the <b>highest ROE (34% in 2024)</b>; small gains in advisor productivity matter.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-title="Timeline">
+  <div class="kicker">Chronology</div>
+  <h2>Timeline of GenAI at JPMC</h2>
+  <div class="tl">
+    <div class="ev"><div class="d">2014 → 2024</div><p>Tech budget grows from $9B to $17B; infrastructure &amp; data modernized.</p></div>
+    <div class="ev"><div class="d">2020</div><p>AWM launches <b>Casey</b>, a fixed-capability advisor chatbot. JPMC begins $2B build of four U.S. private cloud data centers.</p></div>
+    <div class="ev"><div class="d">Nov 2022</div><p>OpenAI releases <b>ChatGPT</b>. JPMC <b>blocks</b> it to protect data while working on an internal version.</p></div>
+    <div class="ev"><div class="d">Early 2023</div><p>AWM teams get OpenAI models via Microsoft APIs; <b>PlanningGPT</b> among first pilots.</p></div>
+    <div class="ev"><div class="d">Mar 2023</div><p><b>Microsoft Azure contract</b> lets client data run on LLMs within JPMC's firewalls.</p></div>
+    <div class="ev"><div class="d">Spring 2023</div><p>Three U.S. regional banks collapse — an example of unexpected events teams must still manage.</p></div>
+    <div class="ev"><div class="d">Jun &amp; Sep 2023</div><p>AWM <b>AI Days</b>: 30 demos, then 100 use cases.</p></div>
+    <div class="ev"><div class="d">Mid-2023</div><p>Operating principles agreed after decentralized experimentation.</p></div>
+    <div class="ev"><div class="d">Jan–May 2024</div><p><b>LLM Suite</b> alpha: ~10 users → 100 (Apr) → 1,000 (May) → go-live approved.</p></div>
+    <div class="ev"><div class="d">Mar 2024</div><p>PB finally offers clients <b>full online trading</b>.</p></div>
+    <div class="ev"><div class="d">Summer 2024</div><p>AWM pilots a PB GenAI "copilot"; PB tech team builds the <b>Coach framework</b>.</p></div>
+    <div class="ev"><div class="d">Oct 2024</div><p><b>Coach launched</b> to 3,000 client advisors. JPMC ranked #1 bank for AI.</p></div>
+    <div class="ev"><div class="d">Nov 2024</div><p>LLM Suite reaches <b>200,000</b> users (~two-thirds of workforce).</p></div>
+    <div class="ev"><div class="d">Early 2025</div><p>63,000 tech employees; Coach is one of JPMC's largest GenAI apps.</p></div>
+    <div class="ev" style="border-top-color:var(--red)"><div class="d" style="color:var(--red)">Mar 2025</div><p><b>Decision point:</b> release Coach to clients? Voice-enabled step?</p></div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide divider" data-title="Part 1: Adopting GenAI">
+  <div class="kicker">Part 1</div>
+  <h1>Adopting GenAI</h1>
+  <p>Early decisions, controls, and how leadership turned skepticism into momentum.</p>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-title="Early decisions">
+  <div class="kicker">Adopting GenAI · Early Decisions</div>
+  <h2>First reactions: excitement, then caution</h2>
+  <div class="grid g2 fill">
+    <div>
+      <div class="quoteish"><b>Derek Waldron (Chief Analytics Officer)</b>GenAI was an out-of-the-box technology extending AI to entirely new domains. Previously an AI idea needed prioritization, funding, an engineering team and about a year — so many ideas died. GenAI could let businesspeople solve problems themselves.</div>
+      <div class="quoteish"><b>Ashley Bacon (CRO)</b>Found it instantly impressive and urged the operating committee to try it on personal devices the same day. Efficiency and efficacy gains were obvious — but staff might pour confidential data into it, so the first move was to <b>block</b> it while building an internal version for every employee.</div>
+      <div class="quoteish"><b>Teresa Heitsenrether (CDAO)</b>Data is JPMC's key differentiator, so it must not be used to train outside models; the system also had to satisfy still-evolving regulation across jurisdictions.</div>
+    </div>
+    <div>
+      <div class="card navy"><h3>The solution: build internally, access LLMs via Microsoft Azure</h3>
+        <ul class="small">
+          <li>Microsoft was OpenAI's exclusive compute provider and a multibillion-dollar investor, with access to OpenAI's IP and models, which it sold via APIs to Azure enterprise customers.</li>
+          <li><b>March 2023 contract</b> gave JPMC the protection needed to run client data on LLMs inside its own firewalls — the first scaled use of confidential data on shared infrastructure; it required a highly trusted partner.</li>
+        </ul></div>
+      <div class="card amber" style="margin-top:14px"><h3>Second benefit: model optionality</h3>
+        <ul class="small">
+          <li>Owning the platform lets JPMC move fluidly between models by use case to optimize capability, performance and cost.</li>
+          <li>Nobody knew which LLM vendor would win, so JPMC used an <b>aggregation strategy</b> to abstract itself from underlying providers.</li>
+        </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-title="Governance & controls">
+  <div class="kicker">Adopting GenAI · Appropriate Controls</div>
+  <h2>Governance: risk-tiered controls</h2>
+  <div class="grid g3 small" style="margin-bottom:14px">
+    <div class="card"><h3>Demand surge</h3><p>Teams across the firm began experimenting. Waldron and Heitsenrether scoured the businesses; within weeks a <b>central intake portal</b> held <b>1,000 ideas</b> for potential use cases.</p></div>
+    <div class="card red"><h3>High-risk use cases</h3><p>Including anything <b>customer-facing</b>: go through the firm's <b>model review process</b>, with validation by an <b>independent risk management team</b>.</p></div>
+    <div class="card teal"><h3>Low-risk use cases</h3><p>Typically internal: a <b>risk &amp; control assessment</b> by the sponsor and control organization, usually relying on a <b>human in the loop</b>. Compliance &amp; Operational Risk reviews all assessments. Every AI model must be <b>registered</b> and tested.</p></div>
+  </div>
+  <div class="grid g2">
+    <div class="card small"><h3>Why GenAI is harder to govern than traditional ML</h3><ul>
+      <li>Traditional ML: prediction/pattern recognition on narrow use cases. GenAI: creates text, images, sound, video across many uses (emails, memos, code).</li>
+      <li><b>Probabilistic</b> output: the same prompt can give different answers.</li>
+      <li>Early models lacked live Internet access and could <b>hallucinate</b> convincing but false text. No solution went live until this was managed in line with the level of human oversight — especially for client-facing tools.</li>
+      <li><b>Bias</b>, and doubt that a human in the loop really removes bias and error: Bacon noted employees quickly come to trust tools and stop cross-checking (over-reliance).</li></ul></div>
+    <div class="card amber small"><h3>AWM's answer (Mike Urciuoli)</h3><ul>
+      <li>Saw advice as rooted in language — so LLMs could give first movers a big edge; marshaled <b>150 data scientists &amp; ML experts</b>.</li>
+      <li>Built a then-unique <b>12-level set of guardrails</b> to cut hallucination risk and improve answers, making LLM behavior more predictable and safer. No playbook existed.</li>
+      <li><b>Humans in the loop:</b> advisors stay responsible for advice, with quick access to citations and sources.</li>
+      <li><b>SME review</b> of a subset of responses plus systematic sampling as volumes grow.</li>
+      <li><b>Journaling, logging and audit</b> built in for traceability.</li></ul></div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-title="Overcoming resistance">
+  <div class="kicker">Adopting GenAI · Rewarding Inspiration</div>
+  <h2>Overcoming skepticism</h2>
+  <div class="grid g3 small">
+    <div class="card red"><h3>Sources of resistance</h3><ul>
+      <li>GenAI seen as another hype cycle, like the dot-com era or blockchain.</li>
+      <li>IT technologists and engineers focused on existing projects; competing priorities.</li>
+      <li>Fear GenAI would eventually put jobs at risk.</li></ul></div>
+    <div class="card navy"><h3>Erdoes as champion</h3><ul>
+      <li>Moved ChatGPT to her phone's home screen, pushing Google and Safari to page two.</li>
+      <li>Rejected limiting access to managing directors: <b>everyone</b>, from administrative assistants to coders, would get it — and AWM would be <b>first</b>.</li>
+      <li>Her argument: big-firm processes and review committees exist for good reasons but slow things down; objections that AI isn't perfect ignore that humans aren't perfect either; productivity gains are huge and models move fast, so being a follower is dangerous. Feedback and prompts from 200,000 people could compound JPMC's lead.</li></ul></div>
+    <div class="card teal"><h3>Flywheel effect</h3><ul>
+      <li>Heitsenrether opened LLM access to groups across JPMC asking for it.</li>
+      <li>AWM was first to pilot a GenAI copilot for the Private Bank (summer 2024).</li>
+      <li>When the investment bank heard, it demanded access too — competition between divisions created a <b>flywheel</b>.</li></ul></div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-title="AI Days & Shark Tank">
+  <div class="kicker">Adopting GenAI · Rewarding Inspiration</div>
+  <h2>Engagement mechanisms</h2>
+  <div class="grid g2 fill">
+    <div>
+      <div class="card" style="margin-bottom:12px"><h3><span class="tag">Jun 2023</span>AI Day #1</h3><ul class="small">
+        <li>Organized by Erdoes &amp; Urciuoli. Senior managers <b>had to bring ideas</b>; participation counted in <b>performance reviews</b>.</li>
+        <li>Buzzers, excitement; <b>early-career professionals as judges</b>.</li>
+        <li>Cross-functional teams (U.S., India, U.K.) showed <b>30 demos</b>, mostly sales and portfolio management.</li>
+        <li>Created inspiration — and fear-of-missing-out pressure that drove momentum.</li></ul></div>
+      <div class="card" style="margin-bottom:12px"><h3><span class="tag">Sep 2023</span>AI Day #2</h3><p class="small"><b>100 more</b> use cases, more evenly spread across groups, many with prototypes. Modeled on earlier digital-era hackathons: getting users and technologists out of day jobs sparks innovation and adoption.</p></div>
+      <div class="card amber"><h3>Shark Tank-style competition</h3><p class="small">Global contest for the best GenAI app: <b>500 proposals</b> from early-career analysts; AWM operating committee judged the <b>top 6</b>; rules <b>obligated JPMC to build the winner</b> — signaling junior ideas matter.</p></div>
+    </div>
+    <div>
+      <div class="card teal" style="margin-bottom:12px"><h3>Ongoing reinforcement</h3><ul class="small">
+        <li>Training sessions and frequent communications; user innovations featured in group emails and morning meetings.</li>
+        <li>Internal AWM website cataloging the <b>most common prompts</b>.</li>
+        <li><b>Peer competition:</b> published usage stats by person, frequency and group.</li></ul></div>
+      <div class="card"><h3>Talent spotting: Donnelly &amp; Khalifa</h3><ul class="small">
+        <li>Karen Donnelly, PB Head of Digital, was promoted from advisor after repeatedly building tech fixes for advisor pain points. Her team's mission: make the advisor experience better — smart reasons to call clients, cover more clients, more revenue.</li>
+        <li>Mohamed Khalifa, several levels below her, kept sending ideas. She brought him onto her team; he now has bank-wide leadership (PB Head of AI &amp; Innovation).</li>
+        <li>Values: <b>curiosity</b> and a <b>democratizing mindset</b>; a sleepy mindset produces sleepy results.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-title="Operating principles">
+  <div class="kicker">Adopting GenAI · Bootstrapping an Operating Approach</div>
+  <h2>Four operating principles (agreed mid-2023)</h2>
+  <p style="margin-bottom:16px">Core belief: <b>broad access to GenAI drives adoption</b> and catalyzes productivity-lifting innovation.</p>
+  <div class="grid g2" style="gap:16px">
+    <div class="card"><h3>1 · Democratized access</h3><p class="small">Central LLM access through the internal <b>LLM Suite</b> avoided fixed per-seat vendor subscriptions charged regardless of use. No internal budget fights; teams paid only the negligible cost of compute they consumed.</p></div>
+    <div class="card"><h3>2 · Crawl, walk, run</h3><p class="small">Pilots created early feedback loops that fixed problems before scale. Dedicated working sessions let teams design, test and implement without starving day-to-day operations or crisis response (e.g., the spring 2023 regional bank collapses). Incrementalism eased governance: Urciuoli started by ingesting <b>non-sensitive</b> documents.</p></div>
+    <div class="card"><h3>3 · Abstracting from use cases</h3><p class="small">Most use cases reduced to a few recurring <b>patterns</b> (e.g., summarization, dialogue techniques). Building for patterns, not variants, avoided fragmentation and improved scalability — leading to LLM Suite. By AI Day #2, AWM distilled projects into a common set of patterns that every area had to reuse.</p></div>
+    <div class="card"><h3>4 · Self-service</h3><p class="small">Business users could solve problems without data-science skills or multi-stage approvals — an "AI-first tool at scale on people's desktops." With 200,000 users, data scientists could ship plug-ins at scale immediately. LLM Suite became a <b>landing pad</b> for solutions built centrally, by business units, or by individuals.</p></div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide divider" data-title="Part 2: Implementing GenAI">
+  <div class="kicker">Part 2</div>
+  <h1>Implementing GenAI</h1>
+  <p>The technology foundation, GenAI inside tech functions, and the firm-wide LLM Suite.</p>
+</section>
+
+<!-- 16 -->
+<section class="slide" data-title="IT foundation">
+  <div class="kicker">Implementing GenAI · Role of IT</div>
+  <h2>The technology foundation</h2>
+  <div class="grid g4" style="gap:12px;margin-bottom:14px">
+    <div class="card"><div class="stat">$17B</div><div class="stat-l">Annual tech investment (vs $9B when Beer joined in 2014)</div></div>
+    <div class="card"><div class="stat">63,000</div><div class="stat-l">Technology employees (early 2025): operations + innovation/modernization</div></div>
+    <div class="card"><div class="stat">2,000+</div><div class="stat-l">AI, data science &amp; ML specialists building 400+ GenAI applications</div></div>
+    <div class="card"><div class="stat">~1 EB</div><div class="stat-l">Data managed — nearly an exabyte</div></div>
+  </div>
+  <div class="grid g2">
+    <div class="card small"><h3>Modernization</h3><ul>
+      <li>Integrated, modernized IT and data infrastructure with full private and public cloud; common software toolchain that runs at speed under all regulatory, tech and cyber controls.</li>
+      <li>Beer won operating-committee backing by showing the commercial value of outside IT innovation — making it easier to add AI tools for engineers.</li>
+      <li>April 2024: Dimon said cloud would host <b>75% of data</b> (from 70%) and <b>70% of applications</b> (from 50%) by year-end. CCB: 80% of production apps already on cloud; 90% of its analytical data in public cloud.</li>
+      <li>Since 2020: <b>$2B</b> for four U.S. private-cloud data centers, bringing the global total to <b>32</b> (2024).</li></ul></div>
+    <div class="card amber small"><h3>Integrated data &amp; AI platform (Manoj Sindhwani)</h3><ul>
+      <li>Problems solved: data scattered across on-premises and cloud systems and hard to access; proliferation of tools for building/deploying AI models.</li>
+      <li>Data owners publish data; data scientists request access, train once approved, deploy seamlessly.</li>
+      <li>A <b>data mesh</b> (decentralized architecture) makes data discoverable for training without copying it; governance links use cases to data and models.</li>
+      <li>Extended to an <b>agentic builder</b> with a registry of tools, agents and prompts. A team built an Internet-research GenAI tool in <b>two days</b>.</li>
+      <li>Metric: time from idea to production; agent build time expected to fall <b>up to 50%</b>.</li></ul></div>
+  </div>
+</section>
+
+<!-- 17 -->
+<section class="slide" data-title="GenAI in technology functions">
+  <div class="kicker">Implementing GenAI · Benefits in Tech</div>
+  <h2>Four areas where GenAI improved tech functions</h2>
+  <div class="grid g2 small" style="gap:14px">
+    <div class="card"><h3>1 · Software engineering</h3><ul>
+      <li>LLMs help with coding, code review, translation between languages, and quality testing.</li>
+      <li>Coding is ~<b>30%</b> of an engineer's time; <b>30,000</b> engineers already use GenAI coding help; <b>10–20%</b> productivity gains seen.</li>
+      <li>Coverage expanding from <b>20% to 100%</b> of developers.</li>
+      <li>CTO Sri Shivananda: "fan out" experiments, then "fan in" winners to scale. Test generation now <i>creates</i> code from requirements (agentic builder/verifier patterns), with security, stability, guardrails, journaling and audit built in — trust mechanisms are a must before going external.</li></ul></div>
+    <div class="card"><h3>2 · Infrastructure &amp; operations</h3><ul>
+      <li>Millions of transactions generate logs; anomalies arise (e.g., server upgrade, network config change).</li>
+      <li>On incidents, LLMs comb the logs and surface the <b>top three likely causes</b>, augmenting existing ML models.</li></ul>
+      <h3 style="margin-top:10px">4 · Employee experience</h3><p>The fourth monitored area — making daily work easier for staff.</p></div>
+    <div class="card"><h3>3 · Cybersecurity &amp; controls</h3><ul>
+      <li>GenAI flags uses that drift from a system's intended purpose (e.g., apps not on the latest code-library version).</li>
+      <li><b>Cyberthreat model</b>: ingests architecture diagrams and schematics, checks them against cyber-governance standards and highlights threats — in production, running on every code change (<b>4M+ changes a year</b>).</li>
+      <li>Surveillance: ML + GenAI cut time spent clearing <b>false-positive</b> alerts by surfacing real signals.</li></ul></div>
+    <div class="card amber"><h3>Bigger effect: "halo" on bureaucracy</h3><p>GenAI forces an end-to-end look at the software development lifecycle, with business-process re-engineering implications. It exposes policies whose purpose is unclear, helping <b>streamline bureaucracy</b>.</p></div>
+  </div>
+</section>
+
+<!-- 18 -->
+<section class="slide" data-title="LLM Suite">
+  <div class="kicker">Implementing GenAI · LLM Suite</div>
+  <h2>LLM Suite: GenAI for the whole workforce</h2>
+  <div class="grid g2 fill">
+    <div>
+      <div class="card navy" style="margin-bottom:12px"><h3>What it is</h3><ul class="small">
+        <li>Built for the broad workforce, not just engineers or model builders: a natural-language interface tied to JPMC's data platform and <b>controlled knowledge base</b>.</li>
+        <li>Keeps data secure; <b>logs prompts and responses</b> for compliance.</li>
+        <li><b>Embedded</b> in existing desktop software — not a separate app; sign-in via existing internal controls.</li>
+        <li>Looks like a ChatGPT window, but connected to JPMC data and able to <b>swap models</b> by strength — a <b>"fund of funds"</b> approach to pick the best tool per task.</li></ul></div>
+      <div class="card small"><h3>Why it's different from traditional AI</h3><p>JPMC had long used traditional AI (risk &amp; fraud models, consumer credit, heavily in AWM). GenAI's difference is <b>scale</b>: the hurdle for data-science projects was high, but with GenAI on most desktops practitioners create value directly instead of relying on scarce data scientists.</p></div>
+    </div>
+    <div>
+      <div class="card teal" style="margin-bottom:12px"><h3>Typical uses</h3><ul class="small">
+        <li>Search, generate and summarize text.</li>
+        <li>Questions on JPMC policies, market products and dynamics, legal &amp; regulatory specifics.</li>
+        <li>Credentialed users gained access to research &amp; knowledge repositories, earnings transcripts, news, collaborative planning pages.</li>
+        <li>Coming: PowerPoint generation, Excel analysis modules, sophisticated document analysis.</li></ul></div>
+      <div class="card amber"><h3>Next horizon: agentic workflows</h3><p class="small">Heitsenrether's office is designing governance to balance enterprise strategy with innovation at the edges. In a regulated bank, chatbots can't roam freely; central controls are needed to avoid duplicate tools and models built to different standards. Erdoes: JPMC now has agents, bots and a prompt library; a <b>bottom-up</b> approach avoided overthinking, and the mission was to eliminate all <b>"no-joy" work</b>.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 19 -->
+<section class="slide" data-title="LLM Suite adoption (Exhibit 4)">
+  <div class="kicker">Implementing GenAI · Adoption</div>
+  <h2>LLM Suite users, January–November 2024</h2>
+  <div class="grid fill" style="grid-template-columns:1.35fr 1fr;gap:26px">
+    <div>
+      <div class="bars">
+        <div class="bar"><div class="v">10</div><div class="b" style="height:1px"></div></div>
+        <div class="bar"><div class="v">100</div><div class="b" style="height:1px"></div></div>
+        <div class="bar"><div class="v">1,000</div><div class="b" style="height:2px"></div></div>
+        <div class="bar"><div class="v">10k</div><div class="b" style="height:11px"></div></div>
+        <div class="bar"><div class="v">20k</div><div class="b" style="height:22px"></div></div>
+        <div class="bar"><div class="v">30k</div><div class="b" style="height:33px"></div></div>
+        <div class="bar"><div class="v">40k</div><div class="b" style="height:44px"></div></div>
+        <div class="bar"><div class="v">80k</div><div class="b" style="height:88px"></div></div>
+        <div class="bar"><div class="v">200k</div><div class="b" style="height:220px"></div></div>
+      </div>
+      <div class="xl"><span>Jan</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span></div>
+      <div class="card small" style="margin-top:16px"><ul>
+        <li>Alpha testing and governance capped users: a handful (Jan) → 100 (Apr) → 1,000 (May, go-live approved). Users then <b>doubled in five days</b>.</li>
+        <li>200,000 users by November ≈ <b>two-thirds of the workforce</b>; half use it several times a day.</li>
+        <li>Separately, call centers have their own GenAI systems, supported by <b>20,000</b> software engineers, to find accurate information faster.</li></ul></div>
+    </div>
+    <div>
+      <div class="card navy" style="margin-bottom:12px"><h3>AWM rollout</h3><ul class="small">
+        <li><b>30,000</b> AWM staff onboarded in <b>six weeks</b>.</li>
+        <li><b>250,000</b> prompts in the first month, then <b>1 million+ per month</b>.</li>
+        <li>Many staff reached out to say how much it helped their jobs.</li></ul></div>
+      <div class="card amber"><h3>Classic S-curve (Waldron)</h3><ul class="small">
+        <li>Regardless of user count, the same mix: <b>30% active</b> from the start, <b>10% super-users</b>, the rest slow adopters.</li>
+        <li>At scale, active users rose to <b>50%</b>.</li>
+        <li>Super-users were interviewed and enlisted in <b>train-the-trainer</b> sessions as evangelists who show their teams how to use it.</li>
+        <li>With development cost near zero, innovation scales.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 20 -->
+<section class="slide divider" data-title="Part 3: GenAI in the Private Bank">
+  <div class="kicker">Part 3</div>
+  <h1>GenAI in the Private Bank</h1>
+  <p>The advisor business, AWM's GenAI tools, and the build-out of Coach.</p>
+</section>
+
+<!-- 21 -->
+<section class="slide" data-title="The Private Bank model">
+  <div class="kicker">GenAI in Private Banking</div>
+  <h2>How the Private Bank makes money — and where GenAI fits</h2>
+  <div class="grid g3" style="gap:12px;margin-bottom:14px">
+    <div class="card"><div class="stat">~4,000</div><div class="stat-l">Advisors (2024)</div></div>
+    <div class="card"><div class="stat">80,000</div><div class="stat-l">PB clients</div></div>
+    <div class="card"><div class="stat">Dozens</div><div class="stat-l">Clients per advisor; the goal is to grow rosters 50%</div></div>
+  </div>
+  <div class="grid g2 small">
+    <div class="card"><h3>Advisor craft</h3><ul>
+      <li>Advisors draw on AWM financial, insurance and other expertise while building <b>trust</b>; the best read client needs and match products, even for clients new to wealth.</li>
+      <li><b>Bob Blanch:</b> performance is quantitative and clients vote with dollars, but the PB's edge is qualitative — advice can be commoditized, <b>delivery differentiates</b>. Advisors learn through an <b>apprenticeship</b> (like a teaching hospital): new advisors pair with tenured ones over a multiyear curriculum; program completion correlates strongly with success.</li>
+      <li><b>Erdoes:</b> after a big market move, advisors must figure out whom to call with ideas (sell, GRAT, collar, donor-advised fund) — not someone called two days ago, and ideally decision-makers who'll act today. AI can rank the <b>10 most useful calls</b> and give advisors something to say to neglected clients.</li></ul>
+      <p class="note">GRAT = grantor retained annuity trust (reduces tax on gifts to family). DAF = donor-advised fund for charitable giving.</p></div>
+    <div class="card"><h3>Commercial logic (Clayton Erwin)</h3><ul>
+      <li>PB revenue comes from <b>deposits, loans and investments</b>; advisors are the distribution team.</li>
+      <li>GenAI can parse client information so advisors needn't rely on memory, match needs to products, and let clients execute directly.</li>
+      <li>Open question: will clients be comfortable taking recommendations from a <b>bot</b>?</li></ul>
+      <h3 style="margin-top:10px">Content at scale</h3><ul>
+      <li>Automated personalization is still ahead, but advisors can already tag clients (e.g., fixed-income interest) to receive expert bond articles or earnings-call summaries.</li>
+      <li>Relationships carry nuance automated marketing can't; one advisor warned that clients have limited bandwidth, so the right advice must reach the right client on the right day.</li>
+      <li>For now, most PB GenAI tools <b>strengthen advisor–client relationships</b> rather than personalization or client self-service.</li></ul></div>
+  </div>
+</section>
+
+<!-- 22 -->
+<section class="slide" data-title="AWM GenAI tools (Exhibits 2 & 5)">
+  <div class="kicker">GenAI in Private Banking · Tool Landscape</div>
+  <h2>AWM's GenAI toolkit</h2>
+  <div class="grid g4 small" style="gap:10px;margin-bottom:12px">
+    <div class="card"><h3>Casey</h3><p><b>Client service:</b> client-service co-pilot; client sentiment &amp; insights; multi-layer fraud detection.</p></div>
+    <div class="card"><h3>Spectrum</h3><p><b>Research, traders, portfolio managers:</b> decades of proprietary data; investment insights; trading strategies.</p></div>
+    <div class="card"><h3>Connect Coach</h3><p><b>Advisors:</b> meeting prep &amp; summary; real-time document retrieval; next best action. Pilot user experience <b>+30%</b> (2023 → YTD 2024).</p></div>
+    <div class="card"><h3>Sales Assist</h3><p><b>Marketing:</b> relevant product content; performance &amp; market data; personalized recommendations. Gross sales per user <b>+188%</b> (2022 → 2023).</p></div>
+  </div>
+  <p class="small" style="margin-bottom:10px">Stated goals (May 2024): <b>remove "no-joy" work · drive productivity · increase revenue</b>.</p>
+  <div class="grid g3 xs" style="gap:10px">
+    <div class="card teal"><h3>Client360</h3><p>CRM initiative consolidating all client interactions and touchpoints; suggests intelligent next actions to advisors.</p></div>
+    <div class="card teal"><h3>CoachAssist</h3><p>Rates client calls as great, mediocre or needing improvement — for better interactions and internal coaching.</p></div>
+    <div class="card teal"><h3>Private Bank IQ</h3><p>Flags top advisor opportunities triggered by events (mortgage-rate change, local weather event); integrated with email so suggested messages go to chosen clients in one click.</p></div>
+    <div class="card teal"><h3>SalesAssist</h3><p>Real-time call transcription plus audio suggestions to advisors during calls, so they stay present instead of searching mid-conversation.</p></div>
+    <div class="card teal"><h3>Sales Copilot (planned)</h3><p>CRM tool to plan client visits efficiently by grouping travel and meetings by client location and availability.</p></div>
+    <div class="card teal"><h3>SmartBrief</h3><p>Automates prep tasks (agendas, meeting notes), freeing junior staff for client time in the field with senior bankers.</p></div>
+  </div>
+</section>
+
+<!-- 23 -->
+<section class="slide" data-title="Technical foundations in the PB">
+  <div class="kicker">GenAI in Private Banking · Foundations</div>
+  <h2>Why AWM was ready to move fast</h2>
+  <div class="grid g3 small">
+    <div class="card"><h3>Infrastructure already modernized</h3><ul>
+      <li>ChatGPT arrived as AWM's core infrastructure modernization was nearly complete; Urciuoli led <b>~4,000 AWM technologists</b>.</li>
+      <li><b>Public cloud</b>: scale and flexibility, better data processing, more efficient AI deployment.</li>
+      <li><b>Data modernization</b>: robust infrastructure for advanced AI.</li></ul></div>
+    <div class="card"><h3>Connect platform</h3><ul>
+      <li>AWM's new Private Bank advisor platform built on <b>microservices</b> — easy integration with GenAI APIs and flexible deployment at scale.</li>
+      <li>Advisors use it to open accounts, structure investments, enable lending, banking and account management.</li></ul></div>
+    <div class="card"><h3>Talent head start</h3><ul>
+      <li>Prior investment: <b>100+ data scientists</b> and about as many AI/ML experts.</li>
+      <li>Per CTO <b>Vrinda Menon</b>, key AI leads had been exploring LLMs <b>years before ChatGPT</b>; her team built early solutions.</li>
+      <li>Early exploration + expertise + innovation mindset = head start.</li></ul></div>
+  </div>
+  <div class="card amber" style="margin-top:16px"><p><b>Lesson for students:</b> GenAI speed at JPMC rested on years of "boring" groundwork — cloud migration, data modernization, modular architecture and talent — rather than on the model alone.</p></div>
+</section>
+
+<!-- 24 -->
+<section class="slide" data-title="From Casey to Coach">
+  <div class="kicker">GenAI in Private Banking · Building Coach</div>
+  <h2>From Casey to Coach</h2>
+  <div class="flow" style="margin-bottom:14px">
+    <div class="step"><h3>2020 · Casey</h3><p>Chatbot by Menon's team with a fixed set of capabilities (account status, generating specific documents). Heavily used — proved the <b>chat-window paradigm</b>. GenAI was seen as "Casey 2.0."</p></div>
+    <div class="step"><h3>Early 2023 · PlanningGPT</h3><p>Estate-planning Q&amp;A from SME content; among JPMC's first approved pilots.</p></div>
+    <div class="step"><h3>Turbo</h3><p>Improved PlanningGPT adding public information.</p></div>
+    <div class="step"><h3>Topic GPTs</h3><p>Investments, philanthropy, taxes, daily market views — each separate. Cheap to build, but multiple chat windows <b>confused</b> advisors.</p></div>
+    <div class="step"><h3>Summer 2024 · Coach</h3><p>Framework with an <b>orchestrator</b> routing queries to the right solution behind <b>one interface</b>. Launched Oct 2024.</p></div>
+  </div>
+  <div class="grid g2 small">
+    <div class="card"><h3>PlanningGPT test results</h3>
+      <table class="xs"><tr><th>Measure</th><th>PlanningGPT</th><th>Turbo</th></tr>
+      <tr><td>Fully robust &amp; correct</td><td>50%</td><td><b>90%</b></td></tr>
+      <tr><td>Correct, partially robust</td><td>40%</td><td>6%</td></tr></table>
+      <p class="note">Test: 600 advisors asked 4,300 questions on 350 ingested documents; SMEs reviewed 3,700 responses (higher-risk ones plus a random sample). PlanningGPT later ingested 90% of JPMC's estate-planning texts, all SME-selected from documents approved for external distribution.</p></div>
+    <div class="card amber"><h3>Precedents the pilot set</h3><ol style="padding-left:18px">
+      <li>Standards for SME review of LLM responses across AWM.</li>
+      <li>A feedback mechanism that aided LLM training.</li>
+      <li>A content-upload tool to add new and remove expired content.</li>
+      <li>Systematic ingestion of external content.</li>
+      <li><b>Most important:</b> SME teams, with embedded technologists, own creation, testing and content. Urciuoli decentralized data scientists into SME teams — a <b>federated</b> model that built solutions in parallel.</li></ol></div>
+  </div>
+</section>
+
+<!-- 25 -->
+<section class="slide" data-title="How Coach works (Exhibits 6 & 7)">
+  <div class="kicker">GenAI in Private Banking · Coach</div>
+  <h2>How Coach works</h2>
+  <div class="flow" style="margin-bottom:14px">
+    <div class="step"><h3>Natural-language interface</h3><p>Advisor asks a question (e.g., how to prepare for a client discussion on a sector) and gets fast answers.</p></div>
+    <div class="step"><h3>Orchestrator</h3><p>Interprets the query and decides which underlying agent(s) to route it to.</p></div>
+    <div class="step"><h3>Agent ecosystem</h3><p>Open, modular: <b>more than two dozen agents</b>, hosted by different teams, providing LLM-based services.</p></div>
+    <div class="step"><h3>Data</h3><p>Agents pull from <b>structured and unstructured</b> data; Coach synthesizes their answers and returns one response.</p></div>
+  </div>
+  <div class="grid g3 small">
+    <div class="card"><h3>What Coach combines</h3><ul>
+      <li>Embedded in <b>Connect</b>: client profiles, account data, summaries of client–advisor interactions.</li>
+      <li>JPMC wealth-management knowledge, plus published sources when needed.</li>
+      <li>Took multiple AWM teams (technologists, data scientists, product managers, SMEs) <b>over a year</b>.</li>
+      <li>Launched to <b>3,000 advisors</b> in Oct 2024.</li></ul></div>
+    <div class="card"><h3>Problems it solves</h3><ul>
+      <li>Advisors used to call SMEs or search content libraries manually — delays hurt service.</li>
+      <li>Fast access to JPMC-vetted content frees time for relationships.</li>
+      <li>Fuller use of client data to understand clients and prospects.</li>
+      <li>Leadership hope: efficiency lets advisors grow rosters <b>50%</b>.</li>
+      <li>Engagement buttons ("Ask Coach", "Always learn more about this topic"); Coach can prompt advisors proactively (e.g., three clients have birthdays today) and suggest commercial actions.</li></ul></div>
+    <div class="card teal"><h3>Handling public sources</h3><ul>
+      <li>JPMC content comes with hyperlinked citations and page references.</li>
+      <li>Public-source content is generated similarly to LLM Suite but is <b>clearly separated</b> from JPMC content, with a disclaimer reminding advisors to follow AI guidelines.</li>
+      <li>That section is <b>collapsed by default</b>, so advisors must actively open it.</li></ul></div>
+  </div>
+</section>
+
+<!-- 26 -->
+<section class="slide" data-title="Testing & usage">
+  <div class="kicker">GenAI in Private Banking · Coach</div>
+  <h2>Testing and real-world usage</h2>
+  <div class="grid g2 fill">
+    <div class="card"><h3>Testing discipline</h3><ul class="small">
+      <li>Testing codified to cover <b>all</b> pilot-user questions and Coach answers.</li>
+      <li>Testers widened beyond SMEs to technology experts and low-tech users; <b>tens of thousands</b> of queries evaluated by SMEs.</li>
+      <li>Incomplete answers escalated for improvement.</li>
+      <li>Blatantly wrong answers were obvious and usually <b>omitted critical detail</b> — often because <b>source documents were outdated</b>, which improved the quality of materials from marketing and other content partners.</li>
+      <li>Unexplained wrong answers were examined at length for compliance, risk and control reasons.</li></ul></div>
+    <div>
+      <div class="card navy" style="margin-bottom:12px"><h3>How advisors use Coach (by popularity)</h3><ol class="small" style="padding-left:18px">
+        <li><b>Memos of client calls</b>: discussion summaries and follow-up task lists; advisors review/edit before saving, often sharing a copy with the client.</li>
+        <li><b>Data crawls</b>: <b>85%</b> about investment information.</li>
+        <li><b>Natural-language queries</b>: e.g., clients not contacted recently, or clients underexposed to an asset class.</li></ol></div>
+      <div class="card amber"><h3>Three kinds of value</h3><ol class="small" style="padding-left:18px">
+        <li>Finding and linking JPMC <b>externally approved</b> resources to share with clients.</li>
+        <li><b>Educating advisors</b> on content, policy and current events relevant to clients.</li>
+        <li><b>Generating personalized knowledge</b> for client needs from JPMC and external sources.</li></ol>
+        <p class="small" style="margin-top:6px">Khalifa: the internal cost of expertise for basic information is heading to <b>zero</b>, since advisors no longer need to consult experts.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 27 -->
+<section class="slide divider" data-title="Part 4: Extending the Frontier">
+  <div class="kicker">Part 4</div>
+  <h1>Extending the Frontier</h1>
+  <p>From assisting advisors to serving clients directly — and what it means for jobs.</p>
+</section>
+
+<!-- 28 -->
+<section class="slide" data-title="Path of GenAI usage (Exhibit 8)">
+  <div class="kicker">Extending the Frontier</div>
+  <h2>A possible path: from assist to act, internal to external</h2>
+  <div class="grid fill" style="grid-template-columns:1fr 1fr;gap:28px">
+    <div>
+      <svg viewBox="0 0 520 400" width="100%" style="max-height:440px">
+        <defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c9822b"/></marker></defs>
+        <rect x="110" y="20" width="390" height="320" fill="#fff" stroke="#1b3556" stroke-width="1.5"/>
+        <line x1="305" y1="20" x2="305" y2="340" stroke="#1b3556"/>
+        <line x1="110" y1="180" x2="500" y2="180" stroke="#1b3556"/>
+        <text x="100" y="95" text-anchor="end" font-size="14" fill="#1d2733">External</text>
+        <text x="100" y="113" text-anchor="end" font-size="14" fill="#1d2733">(client) use</text>
+        <text x="100" y="255" text-anchor="end" font-size="14" fill="#1d2733">Internal use</text>
+        <text x="207" y="365" text-anchor="middle" font-size="15" font-weight="700" fill="#0f2238">Assist</text>
+        <text x="402" y="365" text-anchor="middle" font-size="15" font-weight="700" fill="#0f2238">Act</text>
+        <line x1="150" y1="260" x2="450" y2="260" stroke="#c9822b" stroke-width="3"/>
+        <line x1="450" y1="260" x2="150" y2="100" stroke="#c9822b" stroke-width="3"/>
+        <line x1="150" y1="100" x2="450" y2="100" stroke="#c9822b" stroke-width="3" marker-end="url(#ar)"/>
+        <circle cx="150" cy="260" r="6" fill="#0f2238"/>
+        <text x="160" y="285" font-size="12" fill="#5b6878">1. Assist employees</text>
+        <text x="330" y="285" font-size="12" fill="#5b6878">2. Act for employees</text>
+        <text x="160" y="85" font-size="12" fill="#5b6878">3. Assist clients</text>
+        <text x="350" y="85" font-size="12" fill="#5b6878">4. Act for clients</text>
+      </svg>
+    </div>
+    <div>
+      <div class="card small" style="margin-bottom:12px"><h3>The proposal</h3><ul>
+        <li>Erdoes sees Coach as the vehicle for deeper GenAI in the <b>client experience</b>.</li>
+        <li><b>Hyper-personalization</b> underway: advisor notes, client transaction patterns and appropriate client data, so every advisor has top-performer client awareness — tailored to each client's needs and temperament, especially after market moves.</li>
+        <li>Next step could be giving <b>clients</b> Coach's capabilities: the same product and policy data and resources advisors have.</li>
+        <li>As GenAI evolves from <b>assisting</b> users to <b>acting</b> for them, sharing it with clients looks like a logical progression.</li></ul></div>
+      <div class="card amber small"><h3>Options on the table</h3><ol style="padding-left:18px">
+        <li>Keep Coach internal; deepen hyper-personalization.</li>
+        <li><b>Voice-enabled Coach</b> in advisor–client meetings (listens, answers live).</li>
+        <li>Client-facing Coach (self-service), with advisors alerted to client actions.</li></ol></div>
+    </div>
+  </div>
+</section>
+
+<!-- 29 -->
+<section class="slide" data-title="Arguments: client-facing Coach">
+  <div class="kicker">Extending the Frontier · The Debate</div>
+  <h2>Should Coach go client-facing?</h2>
+  <div class="grid g2 fill">
+    <div class="card teal"><h3>Arguments for</h3><ul class="small">
+      <li><b>Heitsenrether:</b> AI enables scale and personalization; most people would rather get a fast answer from a digital channel, and AI can understand the question and answer it quickly.</li>
+      <li><b>Donnelly:</b> clients want more self-service (sending wires, changing addresses). The PB only offered full online trading in <b>March 2024</b> — a mistake in hindsight — and has since seen <b>120,000</b> client-initiated trades.</li>
+      <li><b>Donnelly:</b> clients won't use the tool <i>instead of</i> advisors; it removes basic information friction. E.g., a client asks for JPMC's view on gold, buys online, and the advisor is alerted — keeping the advisor current on allocations.</li>
+      <li>Strategic: maximize client impact and extend competitive advantage while GenAI momentum grows.</li>
+      <li>Some believe client access to Coach content would <b>deepen</b> rather than weaken client–advisor ties.</li></ul></div>
+    <div class="card red"><h3>Arguments against / cautions</h3><ul class="small">
+      <li><b>Heitsenrether:</b> the technology is <b>not yet ready</b> to be client-facing.</li>
+      <li>Client-facing uses are <b>high-risk</b> and require full independent model review; hallucination and probabilistic answers matter most with clients.</li>
+      <li><b>Blanch:</b> the PB long resisted self-service, believing clients didn't need online trading — culture and the high-touch model may not fit.</li>
+      <li><b>Erwin:</b> will clients accept recommendations from a bot?</li>
+      <li><b>Beer:</b> democratize implementation, but within the guardrail of a <b>platform</b>, built in close partnership with the business.</li>
+      <li><b>Voice option untested:</b> unclear whether voice GenAI leads to client self-service or simply more effective advisors.</li></ul></div>
+  </div>
+</section>
+
+<!-- 30 -->
+<section class="slide" data-title="Workforce implications">
+  <div class="kicker">Extending the Frontier · People</div>
+  <h2>What GenAI means for jobs</h2>
+  <div class="grid g2 fill">
+    <div>
+      <div class="card red small" style="margin-bottom:12px"><h3>Open questions</h3><ul>
+        <li>Effects on <b>workforce size</b> remain unknown.</li>
+        <li>Implications for the <b>apprenticeship model</b> used for PB advisors and other JPMC roles — how do juniors learn if AI does the groundwork?</li>
+        <li>June 2024 Citigroup estimate: GenAI could <b>displace 54%</b> of banking roles and <b>augment</b> them in only <b>12%</b> of cases.</li>
+        <li>Process re-engineering is reaching AWM SME teams: long analytical reports and position papers may be less useful than <b>structured, tabular data</b> for GenAI to parse and deliver knowledge.</li></ul></div>
+    </div>
+    <div>
+      <div class="card navy small" style="margin-bottom:12px"><h3>Erdoes's view</h3><ul>
+        <li>Hiring plans have been shifting, but AWM is growing and generally hiring.</li>
+        <li>If AI saves 20% of time, the response is <b>not hiring more</b>, rather than cutting 20% of staff.</li>
+        <li>People displaced from tasks have other jobs to move to; the real threat is being outpaced by <b>a person who masters AI</b>.</li>
+        <li>GenAI increases positive pressure on managers to perform.</li></ul></div>
+      <div class="card amber small"><h3>Dimon's view</h3><ul>
+        <li>JPMC will deploy GenAI regardless of whether costs prove higher or lower than expected, and aims to be the best at it.</li>
+        <li>It will affect every job and <b>will replace some</b>, as tractors and fertilizer did; companies shouldn't avoid saying so.</li>
+        <li>Plan ahead: use <b>attrition</b>, redeploy and retrain where needed.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 31 -->
+<section class="slide" data-title="Key lessons">
+  <div class="kicker">Synthesis</div>
+  <h2>Key takeaways</h2>
+  <div class="grid g3 small" style="gap:14px">
+    <div class="card"><h3>1 · Leadership sets pace</h3><p>Top-level ownership (operating committee), visible personal use (Erdoes) and a clear CEO stance made GenAI a priority, not an experiment.</p></div>
+    <div class="card"><h3>2 · Safety first, then speed</h3><p>Block → build internally → risk-tiered governance. Controls (registration, guardrails, human in the loop, audit trails) enabled, rather than stopped, scale.</p></div>
+    <div class="card"><h3>3 · Platform over point solutions</h3><p>LLM Suite, the data mesh and Coach's orchestrator avoided fragmentation and vendor lock-in, and let solutions reach 200,000 users immediately.</p></div>
+    <div class="card"><h3>4 · Democratize and incentivize</h3><p>Access for everyone, near-zero marginal cost, AI Days, Shark Tank, usage leaderboards, super-user evangelists.</p></div>
+    <div class="card"><h3>5 · Domain experts own the AI</h3><p>Federated teams of SMEs + data scientists built, tested and curated content — quality depended on up-to-date source documents.</p></div>
+    <div class="card"><h3>6 · Foundations matter</h3><p>Years of cloud, data and architecture modernization ($9B → $17B tech spend) made rapid GenAI deployment possible.</p></div>
+  </div>
+  <div class="card amber" style="margin-top:14px"><p><b>The central tension:</b> moving first for competitive advantage vs. protecting trust, accuracy and compliance in a high-touch, highly regulated business — now sharpened by the question of putting GenAI in front of clients.</p></div>
+</section>
+
+<!-- 32 -->
+<section class="slide" data-title="Discussion questions">
+  <div class="kicker">Prepare for Class</div>
+  <h2>Questions to think about</h2>
+  <div class="grid g2" style="gap:16px">
+    <div class="card"><ol style="padding-left:20px">
+      <li>What did JPMC's leaders do well in driving GenAI adoption? What would you have done differently?</li>
+      <li>How did JPMC balance innovation speed with risk management? Were the controls proportionate?</li>
+      <li>Was building an internal, model-agnostic platform (LLM Suite) the right call versus buying vendor tools?</li>
+      <li>How effective were AI Days, Shark Tank and usage leaderboards? Any downsides (e.g., FOMO pressure, linking to performance reviews)?</li>
+    </ol></div>
+    <div class="card"><ol start="5" style="padding-left:20px">
+      <li>Should JPMC release Coach to Private Bank clients? If yes, when, in what form, and with what readiness criteria?</li>
+      <li>Is voice-enabled Coach in advisor meetings a sensible intermediate step? What could go wrong?</li>
+      <li>How might client-facing GenAI change the advisor's role and the client relationship?</li>
+      <li>What happens to the apprenticeship model, and to junior roles, as GenAI spreads? How should JPMC manage workforce effects?</li>
+      <li>Which lessons transfer to a firm without JPMC's scale and budget?</li>
+    </ol></div>
+  </div>
+</section>
+
+<!-- 33 -->
+<section class="slide" data-title="Numbers cheat sheet">
+  <div class="kicker">Quick Reference</div>
+  <h2>Key numbers cheat sheet</h2>
+  <div class="grid g3 xs" style="gap:12px">
+    <div class="card"><h3>Firm</h3><ul>
+      <li>$180.6B revenue; $58.5B net income; 18% ROE (2024)</li>
+      <li>$10T transactions per day</li>
+      <li>310k employees; 60+ countries</li>
+      <li>#1 of 50 banks for AI (Oct 2024)</li>
+      <li>Up to $1.5B value from traditional AI</li>
+      <li>15-member operating committee</li></ul></div>
+    <div class="card"><h3>Technology</h3><ul>
+      <li>$17B tech spend (from $9B in 2014)</li>
+      <li>63,000 tech employees</li>
+      <li>2,000+ AI/ML specialists; 400+ GenAI apps</li>
+      <li>32 data centers; $2B on 4 private-cloud centers since 2020</li>
+      <li>Cloud targets: 75% of data, 70% of apps</li>
+      <li>~1 exabyte of data; 4M+ code changes/yr</li>
+      <li>30,000 engineers using coding assist; 10–20% gains; 20% → 100% coverage</li></ul></div>
+    <div class="card"><h3>Adoption</h3><ul>
+      <li>1,000 ideas in intake portal within weeks</li>
+      <li>LLM Suite: 200,000 users (Nov 2024); half daily multi-use</li>
+      <li>30% active / 10% super / rest slow → 50% active at scale</li>
+      <li>AWM: 30,000 users in 6 weeks; 250k prompts month 1; 1M+/month</li>
+      <li>AI Days: 30 demos, then 100 use cases</li>
+      <li>Shark Tank: 500 proposals → top 6</li></ul></div>
+    <div class="card"><h3>Private Bank / AWM</h3><ul>
+      <li>~4,000 advisors; 80,000 clients; $10M+ typical net worth</li>
+      <li>AWM client assets $5.9T; AUM $4T (start 2025)</li>
+      <li>AWM 2024: $21.6B revenue, $5.4B net income, 34% ROE</li>
+      <li>~4,000 AWM technologists; 150 data scientists/ML experts on GenAI</li>
+      <li>120,000 client-initiated trades since Mar 2024</li></ul></div>
+    <div class="card"><h3>Coach</h3><ul>
+      <li>Launched Oct 2024 to 3,000 advisors</li>
+      <li>Over a year to build; 24+ agents</li>
+      <li>Target: advisor rosters +50%</li>
+      <li>85% of crawls = investment info</li>
+      <li>Pilot user experience +30%; Sales Assist gross sales/user +188%</li></ul></div>
+    <div class="card"><h3>PlanningGPT pilot</h3><ul>
+      <li>600 advisors; 4,300 questions; 350 docs</li>
+      <li>3,700 responses SME-reviewed</li>
+      <li>50% fully + 40% partially robust</li>
+      <li>Turbo: 90% fully + 6% partially robust</li>
+      <li>Citigroup: 54% roles displaced vs 12% augmented</li>
+      <li>12-level guardrails</li></ul></div>
+  </div>
+</section>
+
+</div>
+<div id="nav"><button id="tocBtn" title="Contents (T)">☰</button><button id="prev">← Prev</button><span id="count">1 / 1</span><button id="next">Next →</button></div>
+
+<script>
+(function(){
+  const slides=[...document.querySelectorAll('.slide')];
+  slides.forEach((s,i)=>s.setAttribute('data-n',(i+1)+' / '+slides.length));
+  let cur=0;
+  const count=document.getElementById('count'),prog=document.getElementById('progress');
+  const toc=document.getElementById('toc'),list=document.getElementById('tocList');
+  slides.forEach((s,i)=>{const a=document.createElement('a');a.href='#'+(i+1);a.textContent=(i+1)+'. '+(s.dataset.title||'Slide');a.onclick=e=>{e.preventDefault();go(i);toc.classList.remove('open')};list.appendChild(a)});
+  function fit(){const sc=Math.min(window.innerWidth/1280,(window.innerHeight)/720)*0.96;slides.forEach(s=>s.style.transform='scale('+sc+')')}
+  function go(i){cur=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,j)=>s.classList.toggle('active',j===cur));count.textContent=(cur+1)+' / '+slides.length;prog.style.width=((cur+1)/slides.length*100)+'%';[...list.children].forEach((a,j)=>a.classList.toggle('cur',j===cur));try{history.replaceState(null,'','#'+(cur+1))}catch(e){}}
+  document.getElementById('prev').onclick=()=>go(cur-1);
+  document.getElementById('next').onclick=()=>go(cur+1);
+  document.getElementById('tocBtn').onclick=()=>toc.classList.toggle('open');
+  document.addEventListener('keydown',e=>{
+    if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}
+    else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}
+    else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1);
+    else if(e.key==='t'||e.key==='T')toc.classList.toggle('open');
+    else if(e.key==='Escape')toc.classList.remove('open');
+  });
+  let tx=null;document.addEventListener('touchstart',e=>tx=e.touches[0].clientX);document.addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(cur+(d<0?1:-1));tx=null});
+  window.addEventListener('resize',fit);fit();
+  const h=parseInt(location.hash.slice(1));go(isNaN(h)?0:h-1);
+})();
+</script>
+</body>
+</html>
